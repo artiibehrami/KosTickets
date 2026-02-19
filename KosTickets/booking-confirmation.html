@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KosTickets — Booking Confirmation</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b76ef">
+    <style>
+      :root {
+        --accent: #0b76ef;
+        --accent-light: rgba(11, 118, 239, 0.1);
+        --accent-dark: #0961c3;
+        --success: #16a34a;
+        --success-light: #dcfce7;
+        --bg: #f4f6f9;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --border: #e2e8f0;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --shadow: 0 8px 24px rgba(12, 18, 31, 0.06);
+        --transition: all 0.2s ease;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #1a1a1a;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .confirmation-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 40px;
+        text-align: center;
+      }
+
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 24px;
+        background: var(--success-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .success-icon svg {
+        width: 40px;
+        height: 40px;
+        color: var(--success);
+      }
+
+      .confirmation-title {
+        font-size: 32px;
+        margin-bottom: 16px;
+        color: #1a1a1a;
+      }
+
+      .confirmation-text {
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .ticket-details {
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        padding: 24px;
+        margin-bottom: 32px;
+      }
+
+      .event-info {
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .event-info h3 {
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        text-align: left;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .info-item svg {
+        width: 20px;
+        height: 20px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .info-item div {
+        flex-grow: 1;
+      }
+
+      .info-label {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+
+      .info-value {
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+
+      .qr-code {
+        background: var(--accent-light);
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 24px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .booking-id {
+        font-family: monospace;
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent);
+        color: white;
+        padding: 12px 24px;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .btn:hover {
+        background: var(--accent-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent-light);
+      }
+
+      .btn.ghost:hover {
+        background: var(--accent-light);
+      }
+
+      .btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .action-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* FOOTER */
+      .site-footer {
+        margin-top: 80px;
+        padding: 60px 0 40px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        gap: 40px;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 32px;
+      }
+
+      .footer-brand {
+        max-width: 300px;
+      }
+
+      .footer-brand strong {
+        font-size: 24px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .footer-brand p.muted {
+        color: #94a3b8;
+        margin: 0 0 16px;
+        line-height: 1.6;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-links a {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        text-decoration: none;
+        font-size: 18px;
+        transition: var(--transition);
+        line-height: 0;
+        overflow: hidden;
+      }
+
+      .social-links a svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .social-links a:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .site-footer h4 {
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 16px;
+      }
+
+      .site-footer a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 8px;
+        transition: var(--transition);
+      }
+
+      .site-footer a:hover {
+        color: white;
+      }
+
+      .site-footer .col {
+        max-width: 250px;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .copyright {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .footer-links a {
+        margin: 0;
+        font-size: 13px;
+      }
+
+      @media (max-width: 768px) {
+        .footer-inner {
+          flex-direction: column;
+          gap: 32px;
+          text-align: center;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+        .footer-brand {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="confirmation-card">
+        <div class="success-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+
+        <h1 class="confirmation-title">Booking Confirmed!</h1>
+        <p class="confirmation-text">
+          Thank you for your purchase. Your tickets have been successfully
+          booked.
+        </p>
+
+        <div class="ticket-details">
+          <div class="event-info">
+            <h3 id="eventTitle"></h3>
+            <div class="info-grid">
+              <div class="info-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <div>
+                  <div class="info-label">Date</div>
+                  <div class="info-value" id="eventDate"></div>
+                </div>
+              </div>
+              <div class="info-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <div>
+                  <div class="info-label">Time</div>
+                  <div class="info-value" id="eventTime"></div>
+                </div>
+              </div>
+              <div class="info-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div>
+                  <div class="info-label">Location</div>
+                  <div class="info-value" id="eventLocation"></div>
+                </div>
+              </div>
+              <div class="info-item">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <div>
+                  <div class="info-label">Tickets</div>
+                  <div class="info-value" id="ticketQuantity"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-code" id="qrCodeContainer" aria-label="Ticket QR code" role="img">
+            <!-- QR code will be rendered here -->
+          </div>
+
+          <div class="booking-id" id="bookingId"></div>
+        </div>
+
+        <div class="action-buttons">
+          <a href="#" class="btn" id="downloadTickets">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Tickets
+          </a>
+          <a href="#" class="btn ghost" id="addToCalendar" title="Add event to calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+            </svg>
+            Add to Calendar
+          </a>
+          <a href="user-dashboard.html" class="btn ghost">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            Go to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- External libraries: QR code generator and jsPDF (front-end-only mode) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+      (function () {
+        // Front-end only: read booking ID, seed demo booking when missing, and show details
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookingId = urlParams.get("booking");
+
+        if (!bookingId) {
+          window.location.href = "booking.html";
+          return;
+        }
+
+        // Seed demo booking when missing (front-end only mode)
+        function seedMockBookingIfMissing(id) {
+          const bookings = JSON.parse(localStorage.getItem("kostickets_bookings") || "[]");
+          let b = bookings.find((x) => x.id === id);
+          if (!b) {
+            b = {
+              id: id,
+              ticketId: 1,
+              quantity: 1,
+              purchaser: { name: "Demo User", email: "demo@example.com" },
+              createdAt: new Date().toISOString(),
+            };
+            bookings.push(b);
+            localStorage.setItem("kostickets_bookings", JSON.stringify(bookings));
+            // Show a small notice so the user knows this is mocked
+            const note = document.createElement('div');
+            note.style.marginTop = '12px';
+            note.style.color = '#92400e';
+            note.style.background = '#fff7ed';
+            note.style.padding = '8px 12px';
+            note.style.borderRadius = '8px';
+            note.style.display = 'inline-block';
+            note.textContent = 'Demo mode: booking was seeded locally for testing.';
+            const card = document.querySelector('.confirmation-card');
+            card.insertBefore(note, card.querySelector('.ticket-details'));
+          }
+          return b;
+        }
+
+        const booking = seedMockBookingIfMissing(bookingId);
+
+        // Ticket catalog (static for demo)
+        const tickets = [
+          { id: 1, title: 'Summer Music Festival', date: '2025-10-25', time: '20:00', location: 'City Stadium, Pristina' },
+          { id: 2, title: 'Champions League Match', date: '2025-10-27', time: '19:30', location: 'National Arena, Pristina' },
+        ];
+
+        const ticket = tickets.find((t) => t.id === booking.ticketId) || tickets[0];
+
+        // Populate booking details
+        document.getElementById('eventTitle').textContent = ticket.title;
+        document.getElementById('eventDate').textContent = new Date(ticket.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('eventTime').textContent = ticket.time;
+        document.getElementById('eventLocation').textContent = ticket.location;
+        document.getElementById('ticketQuantity').textContent = `${booking.quantity} ticket${booking.quantity > 1 ? 's' : ''}`;
+        document.getElementById('bookingId').textContent = `Booking ID: ${booking.id}`;
+
+        // Render QR code (verification URL)
+        const verifyUrl = `${location.origin}/verify.html?booking=${encodeURIComponent(booking.id)}`;
+        QRCode.toDataURL(verifyUrl, { width: 300, margin: 1 })
+          .then((qrDataUrl) => {
+            const img = document.createElement('img');
+            img.src = qrDataUrl;
+            img.alt = 'Ticket QR code';
+            img.style.width = '180px';
+            img.style.height = '180px';
+            const container = document.getElementById('qrCodeContainer');
+            container.innerHTML = '';
+            container.appendChild(img);
+          })
+          .catch((err) => console.error('Failed to render QR code', err));
+
+        // Handle ticket download (PDF)
+        document.getElementById('downloadTickets').addEventListener('click', async (e) => {
+          e.preventDefault();
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+          pdf.setFontSize(18);
+          pdf.text(ticket.title, 40, 60);
+          pdf.setFontSize(12);
+          pdf.text(`Date: ${document.getElementById('eventDate').textContent}`, 40, 90);
+          pdf.text(`Time: ${document.getElementById('eventTime').textContent}`, 40, 110);
+          pdf.text(`Location: ${document.getElementById('eventLocation').textContent}`, 40, 130);
+          pdf.text(`Quantity: ${booking.quantity}`, 40, 150);
+          pdf.text(`Booking ID: ${booking.id}`, 40, 170);
+
+          try {
+            const qrImg = document.querySelector('#qrCodeContainer img');
+            if (qrImg) pdf.addImage(qrImg.src, 'PNG', 40, 190, 150, 150);
+          } catch (err) {
+            console.warn('Could not include QR in PDF', err);
+          }
+
+          pdf.save(`ticket-${booking.id}.pdf`);
+        });
+
+        // Add to calendar (.ics)
+        document.getElementById('addToCalendar').addEventListener('click', (e) => {
+          e.preventDefault();
+          const start = parseEventDateTime(ticket.date, ticket.time);
+          const end = new Date(start.getTime() + 2 * 60 * 60 * 1000); // default 2h duration
+
+          const icsLines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//KosTickets//EN',
+            'BEGIN:VEVENT',
+            `UID:${booking.id}@kostickets`,
+            `DTSTAMP:${formatICSDate(new Date())}`,
+            `DTSTART:${formatICSDate(start)}`,
+            `DTEND:${formatICSDate(end)}`,
+            `SUMMARY:${escapeICSText(ticket.title)}`,
+            `DESCRIPTION:${escapeICSText('Booking ID: ' + booking.id)}`,
+            `LOCATION:${escapeICSText(ticket.location)}`,
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ];
+
+          const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${ticket.title.replace(/\s+/g, '_')}-${booking.id}.ics`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+
+        function parseEventDateTime(dateStr, timeStr) {
+          const [y, m, d] = dateStr.split('-').map(Number);
+          const [hh, mm] = timeStr.split(':').map(Number);
+          return new Date(y, m - 1, d, hh, mm);
+        }
+
+        function formatICSDate(date) {
+          const pad = (n) => String(n).padStart(2, '0');
+          return date.getUTCFullYear() + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) + 'T' + pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + 'Z';
+        }
+
+        function escapeICSText(s) {
+          return String(s).replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+        }
+      })();
+    </script>
+
+    <!-- FOOTER (repeat on every page) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="col">
+            <div class="footer-brand">
+              <strong>KosTickets</strong>
+              <p class="muted">
+                Your trusted partner for bus, flight, and event bookings
+              </p>
+              <div class="social-links">
+                <a href="https://facebook.com/kostickets" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.02H8.08v-2.91h2.36V9.41c0-2.33 1.39-3.62 3.52-3.62 1.02 0 2.09.18 2.09.18v2.29h-1.17c-1.15 0-1.5.71-1.5 1.44v1.73h2.55l-.41 2.91h-2.14V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                </a>
+                <a href="https://x.com/kostickets" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 5.92c-.63.28-1.3.47-2 .56.72-.43 1.26-1.12 1.52-1.94-.68.4-1.43.68-2.23.83A3.5 3.5 0 0 0 12.6 8.6c0 .28.03.55.09.81C8.3 9.24 5 7.24 2.8 4.08c-.31.54-.48 1.17-.48 1.84 0 1.27.64 2.39 1.62 3.05-.6-.02-1.17-.18-1.66-.46v.05c0 1.78 1.26 3.27 2.94 3.61-.3.08-.61.12-.94.12-.23 0-.46-.02-.68-.06.47 1.45 1.81 2.51 3.41 2.54A7.03 7.03 0 0 1 2 19.54c.74.47 1.63.74 2.57.74 7.02 0 10.87-5.82 10.87-10.87v-.5c.74-.53 1.34-1.19 1.83-1.95-.68.31-1.4.52-2.15.61z"/></svg>
+                </a>
+                <a href="https://instagram.com/kostickets" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M16 11.37A4 4 0 1 1 11.37 7 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <h4>Quick Links</h4>
+            <a href="home.html">Home</a>
+            <a href="booking.html">Book Tickets</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="col">
+            <h4>Support</h4>
+            <a href="mailto:support@kostickets.ks">support@kostickets.ks</a>
+            <a href="tel:+38349884582">+383 49-884-582</a>
+            <a href="#">Help Center</a>
+          </div>
+          <div class="col">
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="copyright">
+            © <span id="yearConfirmation"></span> KosTickets — All rights reserved
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('yearConfirmation').textContent = new Date().getFullYear();
+
+      // Register service worker for PWA/offline demo
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service worker registered:', reg.scope))
+            .catch(err => console.warn('Service worker registration failed:', err));
+        });
+      }
+
+      window.addEventListener('offline', () => {
+        const note = document.createElement('div');
+        note.style.position = 'fixed';
+        note.style.bottom = '16px';
+        note.style.right = '16px';
+        note.style.background = '#fff7ed';
+        note.style.color = '#92400e';
+        note.style.padding = '8px 12px';
+        note.style.borderRadius = '8px';
+        note.style.boxShadow = '0 6px 18px rgba(0,0,0,0.08)';
+        note.textContent = 'You are offline — demo mode still works with locally seeded bookings.';
+        document.body.appendChild(note);
+        setTimeout(() => note.remove(), 8000);
+      });
+    </script>
+  </body>
+</html>

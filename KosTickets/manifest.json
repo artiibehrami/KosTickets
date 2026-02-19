@@ -1,0 +1,11 @@
+{
+  "name": "KosTickets Demo",
+  "short_name": "KosTickets",
+  "start_url": "booking.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b76ef",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

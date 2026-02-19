@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Book bus tickets, flight tickets, and event tickets instantly with KosTickets. Fast and secure booking with seat selection."
+    />
+    <meta name="theme-color" content="#0b76ef" />
+    <title>KosTickets — Book Bus, Flight & Event Tickets</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="dark-mode.css" />
+    <link rel="stylesheet" href="language-switcher.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <!-- Preload a hero/LCP image to improve Largest Contentful Paint -->
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80" crossorigin="anonymous">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+  </head>
+  <body>
+    <!-- NAVBAR (repeat on every page) -->
+    <header class="site-header sticky">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="home.html" class="logo">KosTickets</a>
+          <span class="tag">Bus • Flight • Events</span>
+        </div>
+        <nav class="nav-menu" aria-label="Main navigation">
+          <a href="home.html" data-translate="nav.home" class="active">Home</a>
+          <a href="booking.html" data-translate="nav.booking">Book Tickets</a>
+          <a href="blog.html" data-translate="nav.blog">Blog</a>
+          <a href="about.html" data-translate="nav.about">About</a>
+          <a href="contact.html" data-translate="nav.contact">Contact</a>
+          <a href="user-dashboard.html" class="nav-pill" data-translate="nav.dashboard">Dashboard</a>
+          <a href="#featured" class="nav-chip">Featured</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a href="login.html" class="btn small" data-translate="nav.login">Login</a>
+          <a href="register.html" class="btn small ghost" data-translate="nav.register">Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- PROMO BANNER -->
+    <div class="promo-banner" id="promoBanner">
+      <div class="container">
+        <div class="promo-content">
+          <span class="promo-icon">🎉</span>
+          <span class="promo-text" data-translate="promo.text">Winter Sale: Up to 40% Off Tickets — This Week Only</span>
+          <a href="#search" class="btn small" data-translate="promo.cta">Secure Tickets →</a>
+          <button class="promo-close" aria-label="Close promo banner" data-translate-title="promo.close" onclick="document.getElementById('promoBanner').style.display='none'">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" data-aos="fade-up">
+        <div class="container hero-inner">
+          <div class="hero-left">
+            <div class="hero-badge">
+              <span class="badge-icon">🚀</span>
+              <span data-translate="hero.badge">Fast & Secure Booking</span>
+            </div>
+            <h1 data-translate="home.title">Book tickets instantly — buses, flights, events.</h1>
+            <p class="lead" data-translate="home.subtitle">
+              Fast booking, seat selection, secure payments. Save passenger
+              profiles and manage tickets in your dashboard.
+            </p>
+            <div class="hero-ctas">
+              <a href="#search" class="btn large primary-btn">
+                <span class="btn-icon">🔍</span>
+                <span data-translate="hero.cta.search">Search & Book</span>
+              </a>
+              <a href="#featured" class="btn large ghost">
+                <span class="btn-icon">⭐</span>
+                <span data-translate="hero.cta.browse">Browse Featured</span>
+              </a>
+            </div>
+            <!-- Ratings & Trust Section -->
+            <div class="ratings-trust">
+              <div class="rating-display">
+                <span class="rating-stars">⭐ 4.9</span>
+                <span class="rating-divider">/</span>
+                <span class="rating-max">5</span>
+                <span class="rating-users">from 12,431 users</span>
+              </div>
+              <div class="trust-badges-inline">
+                <span class="trust-badge-item">✔️ Verified Platform</span>
+                <span class="trust-badge-item">98% Satisfaction</span>
+              </div>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat" data-count="120000" data-suffix="K+">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Tickets Sold</span>
+              </div>
+              <div class="stat" data-count="300" data-suffix="+">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Events Listed</span>
+              </div>
+              <div class="stat" data-count="90" data-suffix="+">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Travel Routes</span>
+              </div>
+              <div class="stat" data-count="24" data-suffix="/7">
+                <span class="stat-number">24</span>
+                <span class="stat-label">Support</span>
+              </div>
+            </div>
+            <ul class="features">
+              <li data-translate="features.interactiveSeats">
+                <span class="feature-icon">🎯</span>
+                Interactive seat maps
+              </li>
+              <li data-translate="features.etickets">
+                <span class="feature-icon">📱</span>
+                Instant e-tickets (QR)
+              </li>
+              <li data-translate="features.securePayments">
+                <span class="feature-icon">🔒</span>
+                Secure payments
+              </li>
+            </ul>
+          </div>
+          <div class="hero-right" aria-hidden="true">
+            <!-- Enhanced decorative card stack with animations -->
+            <div class="card-visual">
+              <div class="card card-1 floating-card">
+                <div class="card-header">
+                  <span class="card-type">🚌 BUS</span>
+                  <span class="card-status">Available</span>
+                </div>
+                <div class="card-route">Prishtinë → Pejë</div>
+                <div class="card-price">From <strong>4€</strong></div>
+                <div class="card-time">3h 15m</div>
+              </div>
+              <div class="card card-2 floating-card">
+                <div class="card-header">
+                  <span class="card-type">🎵 EVENT</span>
+                  <span class="card-status">Limited</span>
+                </div>
+                <div class="card-route">Pristina City Hall</div>
+                <div class="card-price">From <strong>20€</strong></div>
+                <div class="card-time">Dec 15, 2025</div>
+              </div>
+              <div class="card card-3 floating-card">
+                <div class="card-header">
+                  <span class="card-type">✈️ FLIGHT</span>
+                  <span class="card-status">Popular</span>
+                </div>
+                <div class="card-route">Prishtinë → Wien</div>
+                <div class="card-price">From <strong>75€</strong></div>
+                <div class="card-time">2h 20m</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST BELT -->
+      <section class="trust-belt" aria-label="Trusted partners" data-aos="fade-in">
+        <div class="container trust-belt-inner">
+          <div class="trust-label">
+            <span class="label-dot"></span>
+            <span data-translate="ratings.trust">Trusted by travel teams at</span>
+          </div>
+          <div class="belt-marquee" role="marquee">
+            <span>WizzAir</span>
+            <span>FlixBus</span>
+            <span>Ryanair</span>
+            <span>Eventim</span>
+            <span>Spotify Events</span>
+            <span>Qatar Airways</span>
+            <span>Ryanair</span>
+            <span>Emerald Fest</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST BADGES SECTION -->
+      <section class="trust-badges-section" data-aos="fade-up">
+        <div class="container">
+          <div class="trust-badges-grid">
+            <div class="trust-badge-card">
+              <div class="badge-icon">🔒</div>
+              <h3>SSL Secure</h3>
+              <p>256-bit encryption</p>
+            </div>
+            <div class="trust-badge-card">
+              <div class="badge-icon">✔️</div>
+              <h3>Verified Platform</h3>
+              <p>Trusted by thousands</p>
+            </div>
+            <div class="trust-badge-card">
+              <div class="badge-icon">🕒</div>
+              <h3>24/7 Support</h3>
+              <p>Always here to help</p>
+            </div>
+            <div class="trust-badge-card">
+              <div class="badge-icon">🛡️</div>
+              <h3>Booking Guarantee</h3>
+              <p>100% refund policy</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENT METHODS -->
+      <section class="payment-methods-section" data-aos="zoom-in">
+        <div class="container">
+          <div class="payment-header">
+            <h3>Secure Payment Methods</h3>
+            <p>We accept all major payment options</p>
+          </div>
+          <div class="payment-logos">
+            <div class="payment-logo" title="Visa">
+              <svg viewBox="0 0 100 40" fill="#1A1F71"><path d="M40 8h60v24H40z"/><path d="M33 20c0-6.6 5.4-12 12-12 2.4 0 4.6.7 6.5 1.9-2.8 3.2-4.5 7.4-4.5 12.1s1.7 8.9 4.5 12.1c-1.9 1.2-4.1 1.9-6.5 1.9-6.6 0-12-5.4-12-12z" fill="#FFF"/><path d="M50 20c0 4.7 1.7 8.9 4.5 12.1 2.8 3.2 6.7 5.2 10.9 5.2 6.6 0 12-5.4 12-12s-5.4-12-12-12c-4.2 0-8.1 2-10.9 5.2C51.7 11.1 50 15.3 50 20z" fill="#EB001B"/></svg>
+            </div>
+            <div class="payment-logo" title="Mastercard">
+              <svg viewBox="0 0 100 40" fill="#EB001B"><circle cx="20" cy="20" r="15" fill="#EB001B"/><circle cx="35" cy="20" r="15" fill="#F79E1B"/></svg>
+            </div>
+            <div class="payment-logo" title="PayPal">
+              <span style="font-size: 28px; font-weight: 700; color: #003087;">PayPal</span>
+            </div>
+            <div class="payment-logo" title="Raiffeisen">
+              <span style="font-size: 20px; font-weight: 700; color: #FFCC00;">Raiffeisen</span>
+            </div>
+            <div class="payment-logo" title="TEB">
+              <span style="font-size: 24px; font-weight: 700; color: #00A651;">TEB</span>
+            </div>
+            <div class="payment-logo" title="Cash on Bus">
+              <span style="font-size: 16px;">💵 Cash on Bus</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH - Enhanced Modern Design -->
+      <section id="search" class="search-section" data-aos="fade-up">
+        <div class="container">
+          <div class="search-header">
+            <div class="search-header-content">
+              <h2>Find Your Perfect Trip</h2>
+              <p>
+                Search across buses, flights, and events with our smart filters
+              </p>
+            </div>
+          </div>
+          <form
+            id="searchForm"
+            class="search-form"
+            novalidate
+          >
+            <div class="search-row">
+              <div class="field">
+                <label for="type" id="type-label" class="field-label">
+                  <span class="field-icon" aria-hidden="true">🎯</span>
+                  <span class="label-text">Type</span>
+                </label>
+                <div class="input-wrapper">
+                  <select
+                    id="type"
+                    name="type"
+                    class="form-input"
+                    aria-labelledby="type-label"
+                    aria-required="true"
+                    required
+                  >
+                    <option value="all">All Types</option>
+                    <option value="bus">🚌 Bus</option>
+                    <option value="flight">✈️ Flight</option>
+                    <option value="event">🎵 Event</option>
+                  </select>
+                  <span class="input-arrow">▼</span>
+                </div>
+                <div
+                  class="field-error"
+                  id="type-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+              
+              <div class="field">
+                <label for="from" id="from-label" class="field-label">
+                  <span class="field-icon" aria-hidden="true">📍</span>
+                  <span class="label-text">From / Venue</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="from"
+                    name="from"
+                    type="text"
+                    class="form-input"
+                    placeholder="City or Venue (optional)"
+                    aria-labelledby="from-label"
+                    aria-describedby="from-error"
+                    pattern="[A-Za-z0-9\s\-,.]+"
+                    maxlength="100"
+                  />
+                </div>
+                <div
+                  class="field-error"
+                  id="from-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+              
+              <div class="field">
+                <label for="to" id="to-label" class="field-label">
+                  <span class="field-icon" aria-hidden="true">🎯</span>
+                  <span class="label-text">To</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="to"
+                    name="to"
+                    type="text"
+                    class="form-input"
+                    placeholder="City (leave blank for events)"
+                    aria-labelledby="to-label"
+                    aria-describedby="to-error"
+                    pattern="[A-Za-z0-9\s\-,.]+"
+                    maxlength="100"
+                  />
+                </div>
+                <div class="field-error" id="to-error" aria-live="polite"></div>
+              </div>
+              
+              <div class="field">
+                <label for="date" id="date-label" class="field-label">
+                  <span class="field-icon" aria-hidden="true">📅</span>
+                  <span class="label-text">Date</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="date"
+                    name="date"
+                    type="date"
+                    class="form-input"
+                    required
+                    aria-labelledby="date-label"
+                    aria-describedby="date-error"
+                    min=""
+                  />
+                </div>
+                <div
+                  class="field-error"
+                  id="date-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+              
+              <div class="field action">
+                <button
+                  id="searchBtn"
+                  class="btn primary-btn search-submit"
+                  type="submit"
+                  aria-label="Search for tickets"
+                >
+                  <span class="btn-content">
+                    <span class="btn-icon" aria-hidden="true">🔍</span>
+                    <span class="btn-text">Find Tickets</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="advanced-search">
+              <div class="filter-section">
+                <div class="quick-filters">
+                  <h3 class="filter-heading">
+                    <span class="filter-heading-icon">⚡</span>
+                    Quick Filters
+                  </h3>
+                  <div
+                    class="filter-chips"
+                    role="group"
+                    aria-label="Quick search filters"
+                  >
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      data-filter="today"
+                      data-label="Today"
+                    >
+                      <span class="chip-icon">📅</span>
+                      <span class="chip-text">Today</span>
+                      <span class="chip-count">12</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      data-filter="tomorrow"
+                      data-label="Tomorrow"
+                    >
+                      <span class="chip-icon">🌅</span>
+                      <span class="chip-text">Tomorrow</span>
+                      <span class="chip-count">18</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      data-filter="weekend"
+                      data-label="This Weekend"
+                    >
+                      <span class="chip-icon">🎉</span>
+                      <span class="chip-text">This Weekend</span>
+                      <span class="chip-count">24</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      data-filter="cheap"
+                      data-label="Under 20€"
+                    >
+                      <span class="chip-icon">💰</span>
+                      <span class="chip-text">Under 20€</span>
+                      <span class="chip-count">31</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="filter-chip"
+                      data-filter="popular"
+                      data-label="Most Popular"
+                    >
+                      <span class="chip-icon">⭐</span>
+                      <span class="chip-text">Most Popular</span>
+                      <span class="chip-count">15</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="active-filters" id="activeFilters" hidden>
+                  <h3 class="filter-heading">
+                    <span class="filter-heading-icon">✓</span>
+                    Active Filters
+                  </h3>
+                  <div class="active-chips" role="list">
+                    <!-- Active filters will be inserted here -->
+                  </div>
+                  <button type="button" class="clear-filters" id="clearFilters">
+                    <span class="clear-icon">✕</span>
+                    Clear All Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+          <div id="searchResults" class="search-results">
+            <div class="results-toolbar">
+              <div class="results-info">
+                <div class="results-count">
+                  <span id="resultsCount">0</span>
+                  <span class="count-label">results found</span>
+                </div>
+                <div
+                  class="results-summary"
+                  id="resultsSummary"
+                  aria-live="polite"
+                >
+                  <!-- Dynamic summary will be inserted here -->
+                </div>
+              </div>
+              <div class="results-actions">
+                <div class="view-options" role="group" aria-label="Change view">
+                  <button
+                    type="button"
+                    class="view-btn active"
+                    data-view="grid"
+                    aria-label="Grid view"
+                    aria-pressed="true"
+                  >
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                      <path
+                        d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="view-btn"
+                    data-view="list"
+                    aria-label="List view"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                      <path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="sort-control">
+                  <label for="sortBy" class="sort-label">Sort:</label>
+                  <select
+                    id="sortBy"
+                    class="sort-select"
+                    aria-label="Sort results by"
+                  >
+                    <option value="recommended">Recommended</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="date-asc">Date: Earliest First</option>
+                    <option value="date-desc">Date: Latest First</option>
+                    <option value="popularity">Most Popular</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINI INTERACTIVE MAP -->
+      <section class="map-section" id="routeMap" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2>Explore Our Top Routes</h2>
+            <p>Interactive map showing our most popular destinations</p>
+          </div>
+          <div class="map-container">
+            <div id="routeMapView" style="height: 400px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #e9eefc 0%, #f0f4ff 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+              <div class="map-placeholder">
+                <div style="font-size: 48px; margin-bottom: 16px;">🗺️</div>
+                <h3>Interactive Route Map</h3>
+                <p style="color: var(--muted); margin-top: 8px;">Click on cities to view available routes</p>
+                <div class="map-routes-preview">
+                  <div class="route-line" data-from="Prishtinë" data-to="Tirana">
+                    <span>Prishtinë → Tirana</span>
+                  </div>
+                  <div class="route-line" data-from="Prishtinë" data-to="Pejë">
+                    <span>Prishtinë → Pejë</span>
+                  </div>
+                  <div class="route-line" data-from="Tirana" data-to="Durrës">
+                    <span>Tirana → Durrës</span>
+                  </div>
+                  <div class="route-line" data-from="Tirana" data-to="Budva">
+                    <span>Tirana → Budva</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRENDING -->
+      <section class="trending-section" id="trending" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header with-actions">
+            <div>
+              <h2>Trending right now</h2>
+              <p>Curated drops from buses, flights, and events with insane demand</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn ghost">View leaderboard</button>
+              <button class="btn pill">Personalize feed</button>
+            </div>
+          </div>
+          <div class="trend-grid">
+            <article
+              class="trend-card"
+              data-trend-type="bus"
+              data-trend-from="Tirana"
+              data-trend-to="Budva"
+              data-trend-date="2025-11-02"
+              data-trend-toast="Budva sunset express preloaded."
+            >
+              <div class="trend-meta">
+                <span class="trend-pill bus">🚌 Bus</span>
+                <span class="trend-tag">+42% searched</span>
+              </div>
+              <h3>Tirana → Budva Sunset Express</h3>
+              <p>Articulated coach with panoramic seats, complimentary Wi-Fi and lounge check-in.</p>
+              <div class="trend-footer">
+                <span>From 18€</span>
+                <a href="#search" class="link-arrow" data-trend-trigger>Book now →</a>
+              </div>
+            </article>
+            <article
+              class="trend-card"
+              data-trend-type="flight"
+              data-trend-from="Prishtina"
+              data-trend-to="Berlin"
+              data-trend-date="2025-11-15"
+              data-trend-toast="Berlin weekend hop ready to go."
+            >
+              <div class="trend-meta">
+                <span class="trend-pill flight">✈️ Flight</span>
+                <span class="trend-tag hot">Flash Sale</span>
+              </div>
+              <h3>Prishtina → Berlin Weekend Hop</h3>
+              <p>72h fare lock, Apple Wallet boarding, premium lounge access for Premium plan.</p>
+              <div class="trend-footer">
+                <span>From 79€</span>
+                <a href="#search" class="link-arrow" data-trend-trigger>Grab fare →</a>
+              </div>
+            </article>
+            <article
+              class="trend-card"
+              data-trend-type="event"
+              data-trend-from="Emerald Tech Festival 2025"
+              data-trend-date="2025-11-28"
+              data-trend-toast="Emerald Tech lineup loaded."
+            >
+              <div class="trend-meta">
+                <span class="trend-pill event">🎵 Event</span>
+                <span class="trend-tag">Selling out</span>
+              </div>
+              <h3>Emerald Tech Festival 2025</h3>
+              <p>Immersive XR stage, hyper-personalized agenda, on-site concierge via KosTickets app.</p>
+              <div class="trend-footer">
+                <span>From 45€</span>
+                <a href="#search" class="link-arrow" data-trend-trigger>Secure pass →</a>
+              </div>
+            </article>
+            <article
+              class="trend-card"
+              data-trend-type="all"
+              data-trend-toast="Mix & match builder opened in search."
+            >
+              <div class="trend-meta">
+                <span class="trend-pill hybrid">🚀 Multi</span>
+                <span class="trend-tag">New drop</span>
+              </div>
+              <h3>One-tap Multi-Hop Builder</h3>
+              <p>Stack bus + flight + event combos, live syncing with your KosTickets wallet.</p>
+              <div class="trend-footer">
+                <span>Save up to 23%</span>
+                <a href="#search" class="link-arrow" data-trend-trigger>Build combo →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="featured" class="results-section" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2>Featured Options</h2>
+            <p>Discover our most popular routes and events</p>
+          </div>
+          <div
+            id="loadingSpinner"
+            class="loading-spinner"
+            hidden
+            aria-hidden="true"
+          >
+            <div class="spinner" role="status">
+              <span class="sr-only">Loading results...</span>
+            </div>
+            <p>Searching for the best options...</p>
+          </div>
+          <div
+            id="resultsGrid"
+            class="grid"
+            role="list"
+            aria-live="polite"
+            aria-busy="false"
+            data-view="grid"
+          >
+            <div
+              class="sr-only"
+              aria-live="assertive"
+              id="results-status"
+            ></div>
+            <!-- JS will render cards here -->
+          </div>
+          <div id="noResults" class="no-results" hidden aria-hidden="true">
+            <div class="no-results-icon" aria-hidden="true">🔍</div>
+            <h3>No results found</h3>
+            <p>
+              Try adjusting your search criteria or browse our featured options
+              below.
+            </p>
+            <button
+              class="btn ghost"
+              type="button"
+              id="clearSearchBtn"
+              aria-label="Clear all search filters"
+            >
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL PROOF -->
+      <section class="testimonial-section" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2>Loyal travelers, bold stories</h2>
+            <p>Community powered itineraries and real feedback</p>
+          </div>
+          <div class="testimonial-slider-wrapper">
+            <button class="slider-btn prev" aria-label="Previous testimonials" id="testimonialPrev">‹</button>
+            <div class="testimonial-slider" id="testimonialSlider">
+              <div class="testimonial-slider-track">
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Ardian K.</strong>
+                      <span>Product lead @ DevFest</span>
+                    </div>
+                    <span class="rating">4.9 ★</span>
+                  </div>
+                  <p>
+                    "Built a 3-city tour with multi-hop builder. Every leg synced to our shared wallet —
+                    zero chaos, just vibes."
+                  </p>
+                  <div class="chip-row">
+                    <span>Group trips</span>
+                    <span>Wallet sync</span>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Bleona M.</strong>
+                      <span>DJ & curator</span>
+                    </div>
+                    <span class="rating">5.0 ★</span>
+                  </div>
+                  <p>
+                    "Event drops feel like streetwear launches. Push alerts, waitlist, NFT-ready tickets.
+                    KosTickets is culture."
+                  </p>
+                  <div class="chip-row">
+                    <span>Events</span>
+                    <span>Push alerts</span>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Elira & Driton</strong>
+                      <span>Remote founders</span>
+                    </div>
+                    <span class="rating">4.8 ★</span>
+                  </div>
+                  <p>
+                    "Seat maps feel like gaming. Auto-filled traveler profiles and instant invoices keep finance happy."
+                  </p>
+                  <div class="chip-row">
+                    <span>Seat maps</span>
+                    <span>Automation</span>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Arben S.</strong>
+                      <span>Travel blogger</span>
+                    </div>
+                    <span class="rating">5.0 ★</span>
+                  </div>
+                  <p>
+                    "Fast and easy booking! I use KosTickets for all my trips across Kosovo and Albania. Super reliable platform!"
+                  </p>
+                  <div class="chip-row">
+                    <span>Easy booking</span>
+                    <span>Reliable</span>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Marta K.</strong>
+                      <span>Event organizer</span>
+                    </div>
+                    <span class="rating">4.9 ★</span>
+                  </div>
+                  <p>
+                    "Great for events in Kosovo. The QR ticket system makes entry so smooth. Our attendees love it!"
+                  </p>
+                  <div class="chip-row">
+                    <span>QR Tickets</span>
+                    <span>Events</span>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <div>
+                      <strong>Blendi H.</strong>
+                      <span>Business traveler</span>
+                    </div>
+                    <span class="rating">4.7 ★</span>
+                  </div>
+                  <p>
+                    "24/7 support saved my trip when I had a last-minute change. Best customer service I've experienced!"
+                  </p>
+                  <div class="chip-row">
+                    <span>24/7 Support</span>
+                    <span>Customer Service</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <button class="slider-btn next" aria-label="Next testimonials" id="testimonialNext">›</button>
+            <div class="slider-dots" id="testimonialDots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINI BLOG/NEWS SECTION -->
+      <section class="blog-section" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2>Latest News & Updates</h2>
+            <p>Stay informed about ticket prices, new routes, and travel tips</p>
+          </div>
+          <div class="blog-grid">
+            <article class="blog-card">
+              <div class="blog-image">
+                <span style="font-size: 48px;">📅</span>
+              </div>
+              <div class="blog-content">
+                <span class="blog-date">Dec 15, 2025</span>
+                <h3>Ticket Price Updates 2025</h3>
+                <p>We've updated our pricing structure for better transparency and competitive rates across all routes.</p>
+                <a href="blog.html" class="blog-link">Read more →</a>
+              </div>
+            </article>
+            <article class="blog-card">
+              <div class="blog-image">
+                <span style="font-size: 48px;">🤝</span>
+              </div>
+              <div class="blog-content">
+                <span class="blog-date">Dec 10, 2025</span>
+                <h3>New Travel Partnership</h3>
+                <p>We're excited to announce our partnership with FlixBus, offering more routes and better prices.</p>
+                <a href="blog.html" class="blog-link">Read more →</a>
+              </div>
+            </article>
+            <article class="blog-card">
+              <div class="blog-image">
+                <span style="font-size: 48px;">🎯</span>
+              </div>
+              <div class="blog-content">
+                <span class="blog-date">Dec 5, 2025</span>
+                <h3>How to Get the Best Seat</h3>
+                <p>Tips and tricks for selecting the perfect seat for your journey, from window views to extra legroom.</p>
+                <a href="blog.html" class="blog-link">Read more →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="app-cta" data-aos="zoom-in">
+        <div class="container app-cta-inner">
+          <div>
+            <p class="eyebrow">KosTickets mobile</p>
+            <h2>Drop-ready wallet, live status widgets, multi-language concierge.</h2>
+            <p>
+              Sync all bookings, share trips with friends, and get proactive alerts before anything delays
+              your vibe.
+            </p>
+            <div class="store-badges">
+              <a class="store-badge" href="https://apps.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store" style="display:flex; align-items:center; gap:10px;">
+                <img src="https://toppng.com/uploads/preview/app-store-logo-11760038203wubrhvkud8.webp" alt="App Store" class="store-badge-img" style="height:36px; width:auto; display:block;" loading="lazy" decoding="async" />
+                <div class="store-badge-text">
+                  <small>Download on the</small>
+                  <strong>App Store</strong>
+                </div>
+              </a>
+              <a class="store-badge" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play" style="display:flex; align-items:center; gap:10px;">
+                <img src="https://img.freepik.com/premium-vector/google-play-store-logo_1273375-1327.jpg" alt="Google Play" class="store-badge-img" style="height:36px; width:auto; display:block;" loading="lazy" decoding="async" />
+                <div class="store-badge-text">
+                  <small>Get it on</small>
+                  <strong>Google Play</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="cta-card">
+            <h3>Subscribe & Save 10%</h3>
+            <p>Get 10% OFF on your first ticket when you subscribe to our newsletter. Weekly drops, price alerts, zero spam.</p>
+            <form class="cta-form" id="newsletterForm">
+              <input type="email" placeholder="your@email.com" aria-label="Email address" required />
+              <button type="submit" class="btn primary-btn">Get Discount</button>
+            </form>
+            <small>🎁 10% off code sent instantly • No spam. Cancel anytime.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- INFO / Pricing like prototype -->
+      <section class="plans" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2>Choose Your Plan</h2>
+            <p>Select the perfect plan for your travel needs</p>
+          </div>
+          <div class="plan-grid">
+            <div class="plan">
+              <div class="plan-header">
+                <h3>Free</h3>
+                <div class="plan-badge">Perfect for occasional travelers</div>
+              </div>
+              <div class="plan-features">
+                <ul>
+                  <li>✅ Book single tickets</li>
+                  <li>✅ Email + PDF ticket</li>
+                  <li>✅ Basic support</li>
+                </ul>
+              </div>
+              <div class="plan-foot">
+                <div class="plan-price">0€ <span>/ user</span></div>
+                <button class="btn ghost">Current Plan</button>
+              </div>
+            </div>
+            <div class="plan featured-plan">
+              <div class="plan-header">
+                <h3>Premium</h3>
+                <div class="plan-badge popular">Most Popular</div>
+              </div>
+              <div class="plan-features">
+                <ul>
+                  <li>✅ Everything in Free</li>
+                  <li>✅ Saved passengers</li>
+                  <li>✅ Priority support</li>
+                  <li>✅ Exclusive discounts</li>
+                  <li>✅ Advanced seat selection</li>
+                </ul>
+              </div>
+              <div class="plan-foot">
+                <div class="plan-price">5€ <span>/ month</span></div>
+                <button class="btn">Upgrade Now</button>
+              </div>
+            </div>
+            <div class="plan">
+              <div class="plan-header">
+                <h3>Business</h3>
+                <div class="plan-badge">For teams</div>
+              </div>
+              <div class="plan-features">
+                <ul>
+                  <li>✅ Everything in Premium</li>
+                  <li>✅ Team accounts</li>
+                  <li>✅ Invoicing & reporting</li>
+                  <li>✅ API access</li>
+                  <li>✅ Dedicated support</li>
+                </ul>
+              </div>
+              <div class="plan-foot">
+                <div class="plan-price">Contact us</div>
+                <button class="btn ghost">Get Quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- SUPPORT CHAT BUTTON -->
+    <button class="support-chat-btn" id="supportChatBtn" aria-label="Chat with support">
+      <span class="chat-icon">💬</span>
+      <span class="chat-text">Chat with Support</span>
+      <span class="chat-badge">24/7</span>
+    </button>
+    <div class="chat-popup" id="chatPopup" hidden>
+      <div class="chat-header">
+        <h4>💬 Support Chat</h4>
+        <button class="chat-close" aria-label="Close chat">×</button>
+      </div>
+      <div class="chat-messages">
+        <div class="chat-message bot">
+          <p>Hi! 👋 How can we help you today?</p>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" placeholder="Type your message..." id="chatInput" />
+        <button class="chat-send" aria-label="Send message">Send</button>
+      </div>
+    </div>
+
+    <!-- FOOTER (repeat on every page) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="col">
+            <div class="footer-brand">
+              <strong>KosTickets</strong>
+              <p class="muted">
+                Your trusted partner for bus, flight, and event bookings
+              </p>
+              <div class="social-links">
+                <a href="https://facebook.com/kostickets" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.02H8.08v-2.91h2.36V9.41c0-2.33 1.39-3.62 3.52-3.62 1.02 0 2.09.18 2.09.18v2.29h-1.17c-1.15 0-1.5.71-1.5 1.44v1.73h2.55l-.41 2.91h-2.14V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                </a>
+                <a href="https://x.com/kostickets" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 5.92c-.63.28-1.3.47-2 .56.72-.43 1.26-1.12 1.52-1.94-.68.4-1.43.68-2.23.83A3.5 3.5 0 0 0 12.6 8.6c0 .28.03.55.09.81C8.3 9.24 5 7.24 2.8 4.08c-.31.54-.48 1.17-.48 1.84 0 1.27.64 2.39 1.62 3.05-.6-.02-1.17-.18-1.66-.46v.05c0 1.78 1.26 3.27 2.94 3.61-.3.08-.61.12-.94.12-.23 0-.46-.02-.68-.06.47 1.45 1.81 2.51 3.41 2.54A7.03 7.03 0 0 1 2 19.54c.74.47 1.63.74 2.57.74 7.02 0 10.87-5.82 10.87-10.87v-.5c.74-.53 1.34-1.19 1.83-1.95-.68.31-1.4.52-2.15.61z"/></svg>
+                </a>
+                <a href="https://instagram.com/kostickets" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M16 11.37A4 4 0 1 1 11.37 7 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <h4>Quick Links</h4>
+            <a href="home.html">Home</a>
+            <a href="booking.html">Book Tickets</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="col">
+            <h4>Support</h4>
+            <a href="mailto:support@kostickets.ks">support@kostickets.ks</a>
+            <a href="tel:+38349884582">+383 49-884-582</a>
+            <a href="#">Help Center</a>
+          </div>
+          <div class="col">
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="copyright">
+            © <span id="year"></span> KosTickets — All rights reserved
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="translations.js" defer></script>
+    <script src="kosovo-data.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="dark-mode.js" defer></script>
+    <script src="language-switcher.js" defer></script>
+    
+  </body>
+</html>

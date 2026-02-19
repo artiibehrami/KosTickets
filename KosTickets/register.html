@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KosTickets — Register</title>
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="stylesheet" href="register.css">
+<link rel="stylesheet" href="dark-mode.css">
+<link rel="stylesheet" href="language-switcher.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header sticky">
+    <div class="container header-inner">
+        <div class="brand">
+            <a href="home.html" class="logo">KosTickets</a>
+          
+        </div>
+        <nav class="nav-menu">
+            <a href="home.html" data-translate="nav.home">Home</a>
+            <a href="booking.html" data-translate="nav.booking">Book Tickets</a>
+            <a href="blog.html" data-translate="nav.blog">Blog</a>
+            <a href="about.html" data-translate="nav.about">About</a>
+            <a href="contact.html" data-translate="nav.contact">Contact</a>
+            <a href="user-dashboard.html" class="nav-pill">Dashboard</a>
+           
+        </nav>
+    </div>
+</header>
+
+<main class="register-container">
+
+    <div class="alert success" id="successAlert"></div>
+    <div class="alert error" id="errorAlert"></div>
+
+    <form class="form-card" id="registerForm">
+
+        <div class="form-header">
+            <h2>Create Account</h2>
+            <p>Join KosTickets today</p>
+        </div>
+
+        <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required>
+            <div class="form-error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" required>
+            <div class="form-error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" required>
+            <div class="form-error" id="passwordError"></div>
+
+            <div class="password-strength">
+                <div class="strength-meter">
+                    <div class="strength-meter-fill" id="strengthMeter"></div>
+                </div>
+                <div class="strength-text" id="strengthText">
+                    Password strength: Too weak
+                </div>
+
+                <!-- password requirements copied from reset-password.html -->
+                <div class="password-requirements">
+                    <div class="requirement" id="lengthReq">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        At least 8 characters
+                    </div>
+                    <div class="requirement" id="upperReq">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        One uppercase letter
+                    </div>
+                    <div class="requirement" id="lowerReq">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        One lowercase letter
+                    </div>
+                    <div class="requirement" id="numberReq">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        One number
+                    </div>
+                    <div class="requirement" id="specialReq">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        One special character
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Create Account</button>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </div>
+
+    </form>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="col">
+        <strong>KosTickets</strong>
+        <p>Your trusted partner for bus, flight, and event bookings</p>
+      </div>
+      <div class="col">
+        <h4>Support</h4>
+        <a href="mailto:support@kostickets.ks">support@kostickets.ks</a>
+        <a href="tel:+38349884582">+383 49-884-582</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="yearRegister"></span> KosTickets — All rights reserved
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script defer src="translations.js"></script>
+<script defer src="dark-mode.js"></script>
+<script defer src="language-switcher.js"></script>
+
+<script>
+document.getElementById('yearRegister').textContent =
+  new Date().getFullYear();
+</script>
+<script src="register.js" defer></script>
+</body>
+</html>

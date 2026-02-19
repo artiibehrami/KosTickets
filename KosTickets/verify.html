@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KosTickets — Verify Booking</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b76ef">
+    <style>
+      body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#f4f6f9; color:#111; margin:0; }
+      .container { max-width:800px; margin:40px auto; padding:0 20px; }
+      .card { background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(12,18,31,0.06); padding:32px; text-align:center }
+      .status { font-size:20px; margin:12px 0 }
+      .success { color:#16a34a }
+      .fail { color:#dc2626 }
+      .qr { margin:16px auto }
+      .muted { color:#6b7280 }
+      .input { padding:12px 14px; width:100%; max-width:360px; border-radius:8px; border:1px solid #e5e7eb }
+      .btn { margin-top:12px; display:inline-block; padding:10px 16px; background:#0b76ef; color:#fff; border-radius:8px; text-decoration:none }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Verify Booking</h1>
+        <p class="muted">Paste a Booking ID or scan a QR (use the booking confirmation QR).</p>
+        <input id="bookingInput" class="input" placeholder="Enter booking ID" />
+        <div>
+          <a href="#" id="checkBtn" class="btn">Check Booking</a>
+        </div>
+        <div id="result" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script>
+      function getBookingFromLocal(id) {
+        const bookings = JSON.parse(localStorage.getItem('kostickets_bookings') || '[]');
+        return bookings.find(b => b.id === id) || null;
+      }
+
+      function renderResult(el, booking, id) {
+        el.innerHTML = '';
+        if (!booking) {
+          const p = document.createElement('p'); p.className = 'status fail'; p.textContent = 'Booking not found';
+          el.appendChild(p);
+          return;
+        }
+
+        const title = document.createElement('h3'); title.textContent = 'Valid Booking'; el.appendChild(title);
+        const p = document.createElement('p'); p.className = 'status success'; p.textContent = `Booking ID: ${id}`; el.appendChild(p);
+        const info = document.createElement('div'); info.innerHTML = `Ticket ID: ${booking.ticketId} • Quantity: ${booking.quantity || 1}`; el.appendChild(info);
+
+        const qrWrap = document.createElement('div'); qrWrap.className = 'qr'; el.appendChild(qrWrap);
+        const verifyUrl = `${location.origin}/verify.html?booking=${encodeURIComponent(id)}`;
+        QRCode.toDataURL(verifyUrl, { width: 200, margin: 1 })
+          .then((dataUrl) => { const img = new Image(); img.src = dataUrl; img.alt = 'Verification QR'; qrWrap.appendChild(img); })
+          .catch(() => {});
+
+        const markBtn = document.createElement('a'); markBtn.href = '#'; markBtn.className = 'btn'; markBtn.textContent = booking.used ? 'Already Used' : 'Mark as Used';
+        markBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (booking.used) return;
+          booking.used = true;
+          const bookings = JSON.parse(localStorage.getItem('kostickets_bookings') || '[]');
+          const i = bookings.findIndex(b => b.id === id);
+          if (i > -1) { bookings[i] = booking; localStorage.setItem('kostickets_bookings', JSON.stringify(bookings)); }
+          markBtn.textContent = 'Already Used';
+        });
+        el.appendChild(markBtn);
+      }
+
+      document.getElementById('checkBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('bookingInput').value.trim();
+        if (!id) return alert('Enter a booking ID');
+        const booking = getBookingFromLocal(id);
+        renderResult(document.getElementById('result'), booking, id);
+      });
+
+      // Auto-check query param if present
+      const params = new URLSearchParams(location.search);
+      const qid = params.get('booking');
+      if (qid) {
+        document.getElementById('bookingInput').value = qid;
+        const booking = getBookingFromLocal(qid) || null;
+        renderResult(document.getElementById('result'), booking, qid);
+      }
+
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service worker registered:', reg.scope))
+            .catch(err => console.warn('Service worker registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>

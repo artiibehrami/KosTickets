@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KosTickets — Dokumentacion (Shqip)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #0f172a;
+        background: #fff;
+        padding: 32px;
+        line-height: 1.5;
+      }
+      header {
+        border-bottom: 1px solid #e6e9ef;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 20px;
+        margin-top: 20px;
+      }
+      pre {
+        background: #f4f6f9;
+        padding: 12px;
+        border-radius: 6px;
+        overflow: auto;
+      }
+      code {
+        font-family: monospace;
+      }
+      section {
+        margin-bottom: 18px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 8px;
+      }
+      th,
+      td {
+        border: 1px solid #e6e9ef;
+        padding: 8px;
+        text-align: left;
+      }
+      .note {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 10px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>KosTickets — Dokumentacioni i Projektit (Shqip)</h1>
+      <p>
+        Ky dokument përshkruan si të vraponi, strukturën, modelin e të dhënave
+        dhe udhëzime për zhvilluesit për aplikacionin demo "KosTickets".
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Përmbledhje</h2>
+      <p>
+        KosTickets është një aplikacion statik demo për rezervime autobusi,
+        fluturimesh dhe eventesh. Është ndërtuar me HTML, CSS dhe JavaScript (pa
+        backend të vërtetë) dhe përdor localStorage për të ruajtur të dhëna demo
+        dhe rezervime.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Si ta vraposh lokalisht</h2>
+      <p>
+        Ky projekt është statik — mjafton të shërbeni skedarët në një server
+        lokal. Për shembull:
+      </p>
+      <pre><code># Python 3 (nga folderi i projektit)
+python -m http.server 8000
+
+# Ose me http-server (Node.js)
+npx http-server . -p 8000
+
+# Pastaj vizito:
+http://localhost:8000/home.html
+</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Strukturë skedarësh (përmbledhje)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Skedar / Folder</th>
+            <th>Qëllimi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>home.html</td>
+            <td>Faqja kryesore me kërkim dhe rezultatet</td>
+          </tr>
+          <tr>
+            <td>home.css</td>
+            <td>Stilet për faqen kryesore dhe komponentët</td>
+          </tr>
+          <tr>
+            <td>home.js</td>
+            <td>Logjika e kërkimit dhe renditjes (front-end)</td>
+          </tr>
+          <tr>
+            <td>booking.html, booking.js</td>
+            <td>Faqja e krijimit të rezervimit</td>
+          </tr>
+          <tr>
+            <td>schedule.html, schedule.js</td>
+            <td>Mapa e vendvënies (seat map) dhe mbajtjet</td>
+          </tr>
+          <tr>
+            <td>checkout.html, checkout.js</td>
+            <td>Procesi i pagesës, gjenerimi i PDF/QR</td>
+          </tr>
+          <tr>
+            <td>js/</td>
+            <td>Script-e ndihmëse (utils, image-loader etj.)</td>
+          </tr>
+          <tr>
+            <td>partials/</td>
+            <td>Mbetje HTML të përbashkëta (header/footer) në disa versione</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Modeli i të dhënave (localStorage)</h2>
+      <p>
+        Ky projekt përdor disa çelësa kryesorë në <code>localStorage</code>.
+        Shembuj të formateve:
+      </p>
+
+      <h3>Items (artikuj - tiketat)</h3>
+      <pre><code>Key: "kostickets_demo_items_v1"
+Value: Array of objects
+[
+  {
+    "id": "bus-001",
+    "type": "bus",
+    "title": "Bus — Tirana → Durrës",
+    "date": "2025-12-01",
+    "price": 8,
+    "seats_total": 40,
+    "available_seats": 32
+  },
+  // ...
+]
+</code></pre>
+
+      <h3>Bookings (rezervimet)</h3>
+      <pre><code>Key: "kostickets_bookings_v1"
+Value: Array of booking objects
+[
+  {
+    "id": "bk-1700000-abc123",
+    "itemId": "bus-001",
+    "seats": ["R1C1","R1C2"],
+    "total": 16,
+    "passenger": { "name":"Erion","email":"erion@example.com","phone":"+383..." },
+    "createdAt":"2025-11-06T12:34:56.000Z",
+    "expiresAt":"2025-11-06T12:49:56.000Z"
+  }
+]</code></pre>
+
+      <h3>Session (përdoruesi i kyçur)</h3>
+      <pre><code>Key: "kostickets_loggedin_v1"
+Value: object
+{
+  "id":"user-123",
+  "email":"user@example.com",
+  "name":"Arbër",
+  "sessionId":"...",
+  "loginTime":"...",
+  "expiresAt":"..."
+}
+</code></pre>
+    </section>
+
+    <section>
+      <h2>5. Flow i rezervimit (shkurt)</h2>
+      <ol>
+        <li>
+          Përdoruesi kërkon dhe shikon rezultatet në <code>home.html</code>.
+        </li>
+        <li>
+          Zgjedh një opsion dhe shkoni në <code>booking.html</code> (ose popup)
+          për të zgjedhur sedet.
+        </li>
+        <li>
+          Hold (mbajtja) e sedes ruhet për një periudhë (p.sh. 15 minuta) në
+          <code>localStorage</code>.
+        </li>
+        <li>
+          Pas konfirmimit, përdoruesi shkon tek <code>checkout.html</code>,
+          plotëson të dhënat dhe "paguari" (demo).
+        </li>
+        <li>
+          Gjenerohet një biletë me QR dhe PDF (funksionet përdorin jsPDF +
+          qrcodejs) dhe rezervimi ruhet në <code>kostickets_bookings_v1</code>.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>6. Siguria — vërejtje të rëndësishme</h2>
+      <ul>
+        <li>
+          Ky projekt është për demonstrim: nuk ruan detaje reale të kartave
+          krediti. Në prodhim duhet të përdorni server dhe ofrues pagesash
+          (Stripe, PayPal) dhe të mos ruani numra kartash në localStorage.
+        </li>
+        <li>
+          Sanitizoni çdo input nga përdoruesi (escape/strip HTML) për të
+          parandaluar XSS.
+        </li>
+        <li>
+          Përdorni cookie me <code>HttpOnly</code> dhe <code>Secure</code> për
+          sesione në prodhim.
+        </li>
+        <li>
+          Shtoni rate-limiting dhe mbikëqyrje kur implementoni endpoint-e reale.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Si të krijoni PDF (opsione)</h2>
+      <p>
+        Unë kam përgatitur këtë dokument në HTML nëse dëshironi ta eksportoni në
+        PDF. Mund ta bëni me dy mënyra të shpejta:
+      </p>
+      <ol>
+        <li>
+          Print nga shfletuesi: Open dokumentin HTML në shfletues dhe File →
+          Print → Save as PDF.
+        </li>
+        <li>
+          Përdorni alat si <code>wkhtmltopdf</code> ose Chrome headless.
+          Shembull (në terminal):
+          <pre><code>wkhtmltopdf docs/KosTickets_Dokumentacioni_shqip.html KosTickets_Dokumentacioni_shqip.pdf
+
+# Ose me Google Chrome headless:
+chrome --headless --disable-gpu --print-to-pdf=KosTickets_Dokumentacioni_shqip.pdf docs/KosTickets_Dokumentacioni_shqip.html
+</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>8. Si të kontribuoni</h2>
+      <p>Sugjerime të shkurtëra:</p>
+      <ul>
+        <li>
+          Fork → krijo branch me emër <code>feat/description</code> ose
+          <code>fix/issue</code>.
+        </li>
+        <li>Krijo PR me përshkrim dhe si të testosh ndryshimet lokal.</li>
+        <li>
+          Përdor mesazhe commit: <code>feat:</code>, <code>fix: </code>,
+          <code>docs:</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Changelog i shkurtër (aktual)</h2>
+      <ul>
+        <li>
+          2025-11-06 — Përmirësime accessibility dhe performance; refaktor JS;
+          shtim dokumentacioni (kjo version)
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        Pyetje të tjera? Më thuaj dhe mund të përfshij shembuj më të detajuar
+        ose ta konvertoj HTML në PDF për ty (nëse më lejon të ekzekutoj komandat
+        lokale).
+      </p>
+    </footer>
+  </body>
+</html>

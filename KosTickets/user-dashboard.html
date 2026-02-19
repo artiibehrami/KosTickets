@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KosTickets — Dashboard</title>
+<link rel="stylesheet" href="home.css" />
+<link rel="stylesheet" href="user-dashboard.css">
+<link rel="stylesheet" href="dark-mode.css">
+<link rel="stylesheet" href="language-switcher.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+</head>
+<body>
+<header class="site-header sticky">
+  <div class="container header-inner">
+    <div class="brand">
+      <a href="home.html" class="logo">KosTickets</a>
+      <span class="tag">Bus • Flight • Events</span>
+    </div>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a href="home.html" data-translate="nav.home">Home</a>
+      <a href="booking.html" data-translate="nav.booking">Book Tickets</a>
+      <a href="blog.html" data-translate="nav.blog">Blog</a>
+      <a href="about.html" data-translate="nav.about">About</a>
+      <a href="contact.html" data-translate="nav.contact">Contact</a>
+      <a href="user-dashboard.html" class="nav-pill active">Dashboard</a>
+      <a href="#featured" class="nav-chip">Featured</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="login.html" class="btn small" data-translate="nav.login">Login</a>
+      <a href="register.html" class="btn small ghost" data-translate="nav.register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div class="dashboard-header-content">
+      <div class="dashboard-welcome">
+        <div class="user-avatar-large" id="userAvatarLarge">U</div>
+        <div class="welcome-text">
+          <h1>Welcome back, <span id="userNameHeader">User</span>!</h1>
+          <p>Manage your tickets and bookings</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Profile Sidebar -->
+    <div class="dashboard-sidebar">
+      <div class="profile-card">
+        <div class="profile-avatar-container">
+          <div class="profile-avatar" id="userAvatar">
+            <img id="profileImage" src="" alt="Profile" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            <span id="avatarInitial">U</span>
+          </div>
+          <label for="profileImageInput" class="avatar-upload-btn" title="Upload profile picture">
+            <span>📷</span>
+          </label>
+          <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+          <!-- removal button added -->
+          <button type="button" id="removeProfileImageBtn" class="avatar-remove-btn" title="Remove profile picture" style="margin-top:8px; font-size:12px; display:none;">🗑️ Remove</button>
+        </div>
+        <div class="profile-info">
+          <h2 id="userName">User</h2>
+          <p id="userEmail">user@example.com</p>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-number" id="ticketCount">0</div>
+            <div class="profile-stat-label">Tickets</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-number" id="eventCount">0</div>
+            <div class="profile-stat-label">Events</div>
+          </div>
+        </div>
+        <div class="reward-points-card">
+          <div class="reward-icon">⭐</div>
+          <div class="reward-info">
+            <div class="reward-points" id="rewardPoints">0</div>
+            <div class="reward-label">Reward Points</div>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="editProfile()">Edit Profile</button>
+          <button class="btn btn-secondary" onclick="viewNotifications()">Notifications</button>
+          <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+      <!-- Quick Stats -->
+      <div class="dashboard-card">
+        <h2>📊 Your Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalSpent">€0</div>
+            <div class="stat-label">Total Spent</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="activeTickets">0</div>
+            <div class="stat-label">Active Tickets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="pastEvents">0</div>
+            <div class="stat-label">Past Events</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="savedTickets">0</div>
+            <div class="stat-label">Saved Tickets</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="dashboard-card">
+        <h2>📅 Upcoming Events</h2>
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="upcoming" onclick="showTab('upcoming')">Upcoming</button>
+          <button class="tab-btn" data-tab="past" onclick="showTab('past')">Past Events</button>
+          <button class="tab-btn" data-tab="saved" onclick="showTab('saved')">Saved Tickets</button>
+        </div>
+        <div id="eventsContent">
+          <!-- Events will be rendered here -->
+        </div>
+      </div>
+
+      <!-- Recent Tickets -->
+      <div class="dashboard-card">
+        <h2>🎫 Your Tickets</h2>
+        <ul class="ticket-list" id="ticketsList">
+          <!-- Tickets will be rendered here -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Notification Container -->
+<div id="notificationContainer" class="notification-container"></div>
+
+    <!-- FOOTER (repeat on every page) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="col">
+            <div class="footer-brand">
+              <strong>KosTickets</strong>
+              <p class="muted">
+                Your trusted partner for bus, flight, and event bookings
+              </p>
+              <div class="social-links">
+                <a href="https://facebook.com/kostickets" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.02H8.08v-2.91h2.36V9.41c0-2.33 1.39-3.62 3.52-3.62 1.02 0 2.09.18 2.09.18v2.29h-1.17c-1.15 0-1.5.71-1.5 1.44v1.73h2.55l-.41 2.91h-2.14V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                </a>
+                <a href="https://x.com/kostickets" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 5.92c-.63.28-1.3.47-2 .56.72-.43 1.26-1.12 1.52-1.94-.68.4-1.43.68-2.23.83A3.5 3.5 0 0 0 12.6 8.6c0 .28.03.55.09.81C8.3 9.24 5 7.24 2.8 4.08c-.31.54-.48 1.17-.48 1.84 0 1.27.64 2.39 1.62 3.05-.6-.02-1.17-.18-1.66-.46v.05c0 1.78 1.26 3.27 2.94 3.61-.3.08-.61.12-.94.12.-.23 0-.46-.02-.68-.06.47 1.45 1.81 2.51 3.41 2.54A7.03 7.03 0 0 1 2 19.54c.74.47 1.63.74 2.57.74 7.02 0 10.87-5.82 10.87-10.87v-.5c.74-.53 1.34-1.19 1.83-1.95-.68.31-1.4.52-2.15.61z"/></svg>
+                </a>
+                <a href="https://instagram.com/kostickets" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M16 11.37A4 4 0 1 1 11.37 7 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <h4>Quick Links</h4>
+            <a href="home.html">Home</a>
+            <a href="booking.html">Book Tickets</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="col">
+            <h4>Support</h4>
+            <a href="mailto:support@kostickets.ks">support@kostickets.ks</a>
+            <a href="tel:+38349884582">+383 49-884-582</a>
+            <a href="#">Help Center</a>
+          </div>
+          <div class="col">
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="copyright">
+            © <span id="year"></span> KosTickets — All rights reserved
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+<script src="user-dashboard.js"></script>
+<script src="translations.js"></script>
+<script src="dark-mode.js"></script>
+<script src="language-switcher.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

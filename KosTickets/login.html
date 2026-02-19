@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KosTickets — Login</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="stylesheet" href="schedule.css" />
+    <link rel="stylesheet" href="dark-mode.css" />
+    <link rel="stylesheet" href="language-switcher.css" />
+    <style>
+      :root {
+        --accent: #0b76ef;
+        --accent-2: #0961c3;
+        --accent-light: rgba(11, 118, 239, 0.1);
+        --accent-dark: #0961c3;
+        --success: #16a34a;
+        --success-light: #dcfce7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --bg: #f4f6f9;
+        --card: #fff;
+        --text-primary: #0f172a;
+        --muted: #6b7280;
+        --border: #e2e8f0;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --shadow: 0 8px 24px rgba(12, 18, 31, 0.06);
+        --shadow-sm: 0 2px 8px rgba(12, 18, 31, 0.04);
+        --transition: all 0.2s ease;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(135deg, rgba(11, 118, 239, 0.03) 0%, rgba(9, 97, 195, 0.01) 100%);
+        color: #0f172a;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+
+      .login-container {
+        max-width: 480px;
+        margin: 60px auto;
+        padding: 20px;
+      }
+
+      .form-card {
+        background: var(--card);
+        padding: 40px;
+        border-radius: var(--radius);
+        box-shadow: 0 12px 48px rgba(11, 118, 239, 0.12);
+        border: 1px solid rgba(11, 118, 239, 0.15);
+        backdrop-filter: blur(10px);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      }
+
+      .form-card:hover {
+        box-shadow: 0 16px 56px rgba(11, 118, 239, 0.16);
+        transform: translateY(-2px);
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .form-header h2 {
+        font-size: 28px;
+        margin: 0 0 8px;
+        color: #1a1a1a;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .form-header p {
+        color: var(--muted);
+        margin: 8px 0;
+        font-size: 15px;
+      }
+
+      .form-header .admin-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 12px;
+        padding: 8px 12px;
+        background: var(--accent-light);
+        border-radius: var(--radius-sm);
+        display: inline-block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border);
+        transition: var(--transition);
+        font-size: 16px;
+        background: var(--card);
+        box-sizing: border-box;
+      }
+
+      .form-group input::placeholder {
+        color: var(--muted);
+        opacity: 0.6;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-light);
+        background: #fff;
+      }
+
+      .form-group input:hover {
+        border-color: rgba(11, 118, 239, 0.3);
+      }
+
+      .form-error {
+        color: var(--danger);
+        font-size: 14px;
+        margin-top: 4px;
+        display: none;
+      }
+
+      .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+      }
+
+      .remember-me input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+
+      .forgot-password {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 14px;
+        transition: var(--transition);
+      }
+
+      .forgot-password:hover {
+        color: var(--accent-dark);
+        text-decoration: underline;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+        color: white;
+        padding: 14px 24px;
+        border-radius: var(--radius-sm);
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(11, 118, 239, 0.25);
+      }
+
+      .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.4s ease;
+      }
+
+      .btn:hover::before {
+        left: 100%;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(11, 118, 239, 0.35);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .social-login {
+        margin-top: 32px;
+        text-align: center;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      .social-login p {
+        color: var(--muted);
+        margin-bottom: 16px;
+        position: relative;
+        font-size: 14px;
+      }
+
+      .social-login p::before,
+      .social-login p::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 45%;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .social-login p::before {
+        left: 0;
+      }
+
+      .social-login p::after {
+        right: 0;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .social-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: white;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .social-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: var(--accent-light);
+        transition: left 0.4s ease;
+      }
+
+      .social-btn:hover {
+        background: var(--bg);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(11, 118, 239, 0.15);
+        border-color: var(--accent);
+      }
+
+      .social-btn svg {
+        width: 20px;
+        height: 20px;
+        color: #1a1a1a;
+      }
+
+      .register-link {
+        text-align: center;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .register-link a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        margin-left: 4px;
+      }
+
+      .register-link a:hover {
+        color: var(--accent-dark);
+        text-decoration: underline;
+      }
+
+      .alert {
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 24px;
+        display: none;
+      }
+
+      .alert.success {
+        background: var(--success-light);
+        color: var(--success);
+      }
+
+      .alert.error {
+        background: var(--danger-light);
+        color: var(--danger);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .login-container {
+          margin: 40px auto;
+          padding: 16px;
+        }
+
+        .form-card {
+          padding: 32px 24px;
+        }
+
+        .form-header h2 {
+          font-size: 24px;
+        }
+
+        .social-buttons {
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Enhanced Navbar Styles */
+      .site-header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        transition: var(--transition);
+      }
+
+      .site-header.sticky {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      }
+
+      .brand .logo {
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 24px;
+        letter-spacing: -0.5px;
+        transition: var(--transition);
+      }
+
+      .brand .logo:hover {
+        transform: scale(1.05);
+        filter: brightness(1.15);
+      }
+
+      .nav-menu a {
+        color: var(--text-primary);
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+        font-size: 14px;
+        position: relative;
+      }
+
+      .nav-menu a:hover:not(.btn) {
+        color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      .nav-menu a.active:not(.btn) {
+        color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      .nav-menu .btn.small {
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+        box-shadow: 0 2px 8px rgba(11, 118, 239, 0.15);
+      }
+
+      .nav-menu .btn.small.active {
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(11, 118, 239, 0.3);
+      }
+
+      .nav-menu .btn.small.active:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(11, 118, 239, 0.4);
+      }
+
+      .nav-menu .btn.small.ghost {
+        background: transparent;
+        border: 2px solid var(--border);
+        color: var(--text-primary);
+      }
+
+      .nav-menu .btn.small.ghost:hover {
+        background: var(--accent-light);
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .nav-pill {
+        background: var(--accent-light);
+        color: var(--accent);
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .nav-pill:hover {
+        background: var(--accent);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(11, 118, 239, 0.25);
+      }
+
+      .nav-divider {
+        width: 1px;
+        height: 24px;
+        background: var(--border);
+        margin: 0 8px;
+      }
+
+      @media (max-width: 768px) {
+        .nav-menu {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .nav-menu a {
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+        .brand .logo {
+          font-size: 20px;
+        }
+      }
+
+      .site-footer {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        padding: 60px 0 30px;
+        margin-top: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .site-footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(11, 118, 239, 0.5), transparent);
+      }
+
+      .footer-inner {
+        display: flex;
+        gap: 40px;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 32px;
+      }
+
+      .footer-brand {
+        max-width: 300px;
+      }
+
+      .footer-brand strong {
+        font-size: 26px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff 0%, rgba(11, 118, 239, 0.8) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        display: block;
+        letter-spacing: -0.5px;
+      }
+
+      .footer-brand p.muted {
+        color: #94a3b8;
+        margin: 0 0 20px;
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        color: #94a3b8;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 18px;
+        line-height: 0;
+        overflow: hidden;
+      }
+
+      .social-links a svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .social-links a:hover {
+        background: var(--accent);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(11, 118, 239, 0.4);
+      }
+
+      .site-footer h4 {
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 20px;
+        letter-spacing: 0.3px;
+      }
+
+      .site-footer a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+        line-height: 1.6;
+      }
+
+      .site-footer a:hover {
+        color: white;
+        padding-left: 4px;
+      }
+
+      .site-footer .col {
+        max-width: 250px;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .copyright {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 28px;
+      }
+
+      .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.3s ease;
+        margin: 0;
+        padding: 0;
+      }
+
+      .footer-links a:hover {
+        color: white;
+        padding: 0;
+      }
+
+      @media (max-width: 768px) {
+        .site-footer {
+          padding: 50px 0 24px;
+          margin-top: 60px;
+        }
+        .footer-inner {
+          flex-direction: column;
+          gap: 32px;
+          text-align: center;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+        .footer-brand {
+          max-width: 100%;
+        }
+        .footer-links {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR (repeat on every page) -->
+    <header class="site-header sticky">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="home.html" class="logo">KosTickets</a>
+          <span class="tag">Bus • Flight • Events</span>
+        </div>
+        <nav class="nav-menu" aria-label="Main navigation">
+          <a href="home.html" data-translate="nav.home">Home</a>
+          <a href="booking.html" data-translate="nav.booking">Book Tickets</a>
+          <a href="blog.html" data-translate="nav.blog">Blog</a>
+          <a href="about.html" data-translate="nav.about">About</a>
+          <a href="contact.html" data-translate="nav.contact">Contact</a>
+          <a href="user-dashboard.html" class="nav-pill">Dashboard</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a href="login.html" class="btn small active" data-translate="nav.login">Login</a>
+          <a href="register.html" class="btn small ghost" data-translate="nav.register">Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="login-container">
+      <div class="alert success" id="successAlert">
+        Login successful! Redirecting...
+      </div>
+      <div class="alert error" id="errorAlert"></div>
+
+      <form class="form-card" id="loginForm" onsubmit="return false;">
+        <div class="form-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue to KosTickets</p>
+          <div class="admin-hint">
+            <strong>Test Credentials:</strong><br>
+            Admin: admin@kostickets.com / admin123<br>
+            User: demo@kostickets.com / demo1234<br>
+            User: test@kostickets.com / test1234
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="you@example.com"
+            required
+          />
+          <div class="form-error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input
+            type="password"
+            id="loginPass"
+            placeholder="Enter your password"
+            required
+          />
+          <div class="form-error" id="passwordError"></div>
+        </div>
+
+        <div class="remember-forgot">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <a href="reset-password.html" class="forgot-password"
+            >Forgot Password?</a
+          >
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+
+        <div class="social-login">
+          <p>Or continue with</p>
+          <div class="social-buttons">
+            <button
+              type="button"
+              class="social-btn"
+              aria-label="Login with Google"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+                />
+                <path d="M8 12l2 2 4-4" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="social-btn"
+              aria-label="Login with Facebook"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="social-btn"
+              aria-label="Login with Apple"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"
+                />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="register-link">
+          Don't have an account? <a href="register.html">Sign Up</a>
+        </div>
+      </form>
+      </div>
+    </main>
+
+    <!-- FOOTER (repeat on every page) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="col">
+            <div class="footer-brand">
+              <strong>KosTickets</strong>
+              <p class="muted">
+                Your trusted partner for bus, flight, and event bookings
+              </p>
+              <div class="social-links">
+                <a href="https://facebook.com/kostickets" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.02H8.08v-2.91h2.36V9.41c0-2.33 1.39-3.62 3.52-3.62 1.02 0 2.09.18 2.09.18v2.29h-1.17c-1.15 0-1.5.71-1.5 1.44v1.73h2.55l-.41 2.91h-2.14V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                </a>
+                <a href="https://x.com/kostickets" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 5.92c-.63.28-1.3.47-2 .56.72-.43 1.26-1.12 1.52-1.94-.68.4-1.43.68-2.23.83A3.5 3.5 0 0 0 12.6 8.6c0 .28.03.55.09.81C8.3 9.24 5 7.24 2.8 4.08c-.31.54-.48 1.17-.48 1.84 0 1.27.64 2.39 1.62 3.05-.6-.02-1.17-.18-1.66-.46v.05c0 1.78 1.26 3.27 2.94 3.61-.3.08-.61.12-.94.12-.23 0-.46-.02-.68-.06.47 1.45 1.81 2.51 3.41 2.54A7.03 7.03 0 0 1 2 19.54c.74.47 1.63.74 2.57.74 7.02 0 10.87-5.82 10.87-10.87v-.5c.74-.53 1.34-1.19 1.83-1.95-.68.31-1.4.52-2.15.61z"/></svg>
+                </a>
+                <a href="https://instagram.com/kostickets" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M16 11.37A4 4 0 1 1 11.37 7 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <h4>Quick Links</h4>
+            <a href="home.html">Home</a>
+            <a href="booking.html">Book Tickets</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="col">
+            <h4>Support</h4>
+            <a href="mailto:support@kostickets.ks">support@kostickets.ks</a>
+            <a href="tel:+38349884582">+383 49-884-582</a>
+            <a href="#">Help Center</a>
+          </div>
+          <div class="col">
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="copyright">
+            © <span id="yearLogin"></span> KosTickets — All rights reserved
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="language-switcher.js"></script>
+ <script>
+(function () {
+
+  const ADMIN_KEY = 'kostickets_admin_session_v1';
+  const ADMIN_CREDS_KEY = 'kostickets_admin_credentials_v1';
+
+  function ensureAdminCredentials() {
+    const creds = JSON.parse(localStorage.getItem(ADMIN_CREDS_KEY) || '{}');
+    if (!creds.password) {
+      creds.password = 'admin123';
+      localStorage.setItem(ADMIN_CREDS_KEY, JSON.stringify(creds));
+    }
+    return creds.password;
+  }
+
+  // create demo accounts if they don't exist
+  (function initSampleUsers(){
+    const users = JSON.parse(localStorage.getItem('kostickets_users_v1')||'[]');
+    const samples = [
+      { email: 'demo@kostickets.com', password: 'demo1234', name:'Demo User' },
+      { email: 'test@kostickets.com', password: 'test1234', name:'Test User' }
+    ];
+    let changed = false;
+    samples.forEach(s=>{
+      if(!users.find(u=>u.email.toLowerCase()===s.email)){
+        users.push({
+          id: 'USER'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase(),
+          name: s.name,
+          email: s.email,
+          password: s.password,
+          created: new Date().toISOString(),
+          isActive: true,
+          role: 'user',
+          preferences: { notifications: true, marketing: false },
+          lastLogin: null
+        });
+        changed = true;
+      }
+    });
+    if(changed) localStorage.setItem('kostickets_users_v1', JSON.stringify(users));
+  })();
+
+  const form = document.getElementById("loginForm");
+  const emailInput = document.getElementById("loginEmail");
+  const passInput = document.getElementById("loginPass");
+  const rememberMe = document.getElementById("rememberMe");
+  const emailError = document.getElementById("emailError");
+  const passwordError = document.getElementById("passwordError");
+  const successAlert = document.getElementById("successAlert");
+  const errorAlert = document.getElementById("errorAlert");
+
+  // fill remembered email
+  const saved = localStorage.getItem('kostickets_remembered_email');
+  if (saved) {
+    emailInput.value = saved;
+    rememberMe.checked = true;
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function showError(element, message) {
+    element.textContent = message;
+    element.style.display = "block";
+  }
+
+  function hideError(element) {
+    element.style.display = "none";
+  }
+
+  function showAlert(element, message) {
+    element.textContent = message;
+    element.style.display = "block";
+    setTimeout(() => {
+      element.style.display = "none";
+    }, 4000);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    hideError(emailError);
+    hideError(passwordError);
+    errorAlert.style.display = "none";
+
+    const email = emailInput.value.trim();
+    const pass = passInput.value.trim();
+
+    let hasError = false;
+
+    if (!email) {
+      showError(emailError, "Email is required");
+      hasError = true;
+    } else if (!isValidEmail(email)) {
+      showError(emailError, "Invalid email format");
+      hasError = true;
+    }
+
+    if (!pass) {
+      showError(passwordError, "Password is required");
+      hasError = true;
+    } else if (pass.length < 6) {
+      showError(passwordError, "Password must be at least 6 characters");
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    const adminPassword = ensureAdminCredentials();
+    if (email.toLowerCase() === 'admin@kostickets.com' && pass === adminPassword) {
+      // admin login
+      localStorage.setItem(ADMIN_KEY, 'authenticated');
+      showAlert(successAlert, 'Admin login successful!');
+      setTimeout(() => {
+        window.location.href = 'admin-dashboard.html';
+      }, 1200);
+      return;
+    }
+
+    const users = JSON.parse(
+      localStorage.getItem("kostickets_users_v1") || "[]"
+    );
+
+    const foundUser = users.find(
+      user =>
+        user.email.toLowerCase() === email.toLowerCase() &&
+        user.password === pass
+    );
+
+    if (!foundUser) {
+      showAlert(errorAlert, "Invalid email or password");
+      return;
+    }
+
+    if (rememberMe.checked) {
+      localStorage.setItem("kostickets_remembered_email", email);
+    } else {
+      localStorage.removeItem("kostickets_remembered_email");
+    }
+
+    localStorage.setItem(
+      "kostickets_loggedin_v1",
+      JSON.stringify({
+        id: foundUser.id,
+        email: foundUser.email,
+        name: foundUser.name,
+        role: "user",
+        loginTime: new Date().toISOString()
+      })
+    );
+
+    showAlert(successAlert, "Login successful!");
+    setTimeout(() => {
+      window.location.href = "user-dashboard.html";
+    }, 1200);
+  });
+
+})();
+</script>
+
+  </body>
+</html>
